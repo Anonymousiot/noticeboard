@@ -45,6 +45,9 @@ h1{left:362px;width:955px;top:34px;font-size:66px}
 #list{left:1057px;top:297px;width:593px;gap:18px}
 footer{background:#fff;color:#06183f;top:850px;height:91px;line-height:91px;border-top:4px solid #0b469c}
 .wave{position:absolute;bottom:-70px;width:190px;height:100px;border-radius:50%;background:linear-gradient(90deg,#0a5cd0,#06204d)}
+footer{display:flex;align-items:center;justify-content:space-between;padding:0 130px}
+footer span{position:static;line-height:1}
+.cal{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2}
 </style></head><body><div id="s">
 <i class="a" style="left:0;top:164px;width:1672px;height:4px;background:#0b469c"></i>
 <div class="a" id="logo"><img src="logo.png" alt="MTI" onerror="this.parentNode.textContent='MTI'"></div>
@@ -59,13 +62,14 @@ footer{background:#fff;color:#06183f;top:850px;height:91px;line-height:91px;bord
 <button class="a arrow" id="prev" style="left:40px">‹</button><button class="a arrow" id="next" style="left:950px">›</button>
 <div class="a bar" style="left:1057px;top:195px;width:593px"><span>🔔</span>Latest Notices</div>
 <div class="a" id="list"></div>
-<footer><i class="wave" style="left:-60px"></i><i class="wave" style="right:-70px"></i><span id="net" style="left:76px"></span><span style="left:420px">|</span><span style="left:515px;letter-spacing:5px">SMART &nbsp;•&nbsp; CONNECTED &nbsp;•&nbsp; INFORMATIVE</span><span style="left:1250px">|</span><span style="right:140px">MTI THRISSUR</span></footer>
+<footer><i class="wave" style="left:-60px"></i><i class="wave" style="right:-70px"></i><span id="net"></span><span>|</span><span style="letter-spacing:5px">SMART &nbsp;•&nbsp; CONNECTED &nbsp;•&nbsp; INFORMATIVE</span><span>|</span><span>MTI THRISSUR</span></footer>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
 firebase.initializeApp({apiKey:"AIzaSyCbkAkx7fjt83KadHodIHSVpyS47uHBrBo",authDomain:"iot-notice-board-dc1e8.firebaseapp.com",databaseURL:"https://iot-notice-board-dc1e8-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"iot-notice-board-dc1e8",appId:"1:1069958476089:web:309bc9ccffa13f371838e8"});
 const $=id=>document.getElementById(id),db=firebase.database();
+const CAL='<svg class="cal" viewBox="0 0 24 24"><path d="M3 5h18v16H3zM3 10h18M8 2v5M16 2v5M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/></svg>';
 const kinds={URGENT:['#d90426','!'],GENERAL:['#0a78ee','i'],EVENT:['#079455','📅']};
 let all=[],p=0,sec=0,page=0,shown=null,count=0;
 function fit(){const k=Math.min(innerWidth/1672,innerHeight/941);$('s').style.transform=`translate(${(innerWidth-1672*k)/2}px,${(innerHeight-941*k)/2}px) scale(${k})`}
@@ -82,8 +86,10 @@ function render(){
  const start=(page%Math.max(1,Math.ceil(live.length/3)))*3;
  $('list').replaceChildren(...live.slice(start,start+3).map(n=>{
   const [color,icon]=kinds[n.category]||kinds.GENERAL,d=posted(n.key);
-  const c=el('div','card'),ic=el('div','ic',icon),txt=el('div','txt'),date=el('div','date','📅');
+  const c=el('div','card'),ic=el('div','ic',icon),txt=el('div','txt'),date=el('div','date');
   ic.style.background=color;
+  if(icon==='📅')ic.innerHTML=CAL;
+  date.innerHTML=CAL;
   txt.append(el('h2','',n.title||'Notice'),el('p','',n.text));
   date.append(el('small','',d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})));
   c.append(ic,txt,date);return c}));
