@@ -48,6 +48,16 @@ footer{background:#fff;color:#06183f;top:850px;height:91px;line-height:91px;bord
 footer{display:flex;align-items:center;justify-content:space-between;padding:0 130px}
 footer span{position:static;line-height:1}
 .cal{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2}
+.box{height:643px!important;width:893px!important}
+.bar[style*="left:27px"]{width:893px!important}
+.bar[style*="left:1057px"]{left:940px!important;width:710px!important}
+#list{left:940px;width:710px;gap:13px}
+.card{height:171px;gap:18px}
+.txt{width:468px;font-size:21px}
+#poster{width:840px;height:546px}
+#dots{left:770px}
+#next{left:843px!important}
+.arrow{top:510px}
 </style></head><body><div id="s">
 <i class="a" style="left:0;top:164px;width:1672px;height:4px;background:#0b469c"></i>
 <div class="a" id="logo"><img src="logo.png" alt="MTI" onerror="this.parentNode.textContent='MTI'"></div>
@@ -94,7 +104,7 @@ function render(){
   date.append(el('small','',d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})));
   c.append(ic,txt,date);return c}));
  // shrink the text of long notices until it fits the card
- document.querySelectorAll('.txt').forEach(t=>{for(let f=23;f>11&&t.offsetHeight>146;)t.style.fontSize=--f+'px'});
+ document.querySelectorAll('.txt').forEach(t=>{for(let f=21;f>11&&t.offsetHeight>160;)t.style.fontSize=--f+'px'});
  if(!live.length)$('list').append(el('p','','No notices right now'));
 }
 $('prev').onclick=()=>{p--;sec=0;render()};
