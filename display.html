@@ -20,30 +20,46 @@ h1{position:absolute;left:420px;width:885px;top:36px;text-align:center;font-size
 #dots b{width:22px;height:22px;border-radius:50%;background:#c5d5f3}
 #dots b.on{background:#3cc0ff}
 #list{left:1098px;top:291px;width:551px;display:flex;flex-direction:column;gap:22px}
-.card{height:172px;background:#fff;border-radius:22px;box-shadow:0 2px 14px #0b469c30;display:flex;align-items:center;padding:0 20px;gap:24px}
-.ic{width:84px;height:84px;flex:none;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:700 56px Georgia}
-.txt{width:276px;flex:none}
-.card h2{font-size:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:12px}
-.card p{font-size:23px;line-height:29px;max-height:58px;overflow:hidden}
+.card{height:172px;background:#fff;border-radius:22px;box-shadow:0 2px 14px #0b469c30;display:flex;align-items:center;padding:0 16px;gap:16px}
+.ic{width:72px;height:72px;flex:none;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:700 56px Georgia}
+.txt{width:320px;flex:none;font-size:23px;line-height:1.22;overflow-wrap:anywhere}
+.card h2{font-size:1.22em;margin-bottom:.3em}
+.card p{font-size:1em}
 .date{flex:1;border-left:2px solid #b9c8e6;text-align:center;font:700 25px/32px Arial;padding:6px 0}
 .date small{display:block;font-size:19px}
 footer{position:absolute;left:0;top:840px;width:1672px;height:101px;background:#06183f;color:#fff;font:700 29px/101px Arial}
 footer span{position:absolute;white-space:nowrap}
+#s{background:#fff}
+.box{background:#fff;border-radius:20px}
+.bar{height:74px;line-height:74px}
+h1{left:362px;width:955px;top:34px;font-size:66px}
+.sub{left:350px;width:976px;top:112px}
+#logo{left:62px;top:12px}
+.card{height:158px;border:2px solid #d3e0f5;box-shadow:none;padding:0 18px;gap:20px}
+.txt{width:356px}
+.date small{font-size:17px;white-space:nowrap}
+.date{font-size:24px}
+#poster{left:55px;top:280px;width:945px;height:524px}
+#dots{left:872px;top:221px}
+.arrow{top:498px;width:66px;height:66px;line-height:54px;font-size:48px}
+#list{left:1057px;top:297px;width:593px;gap:18px}
+footer{background:#fff;color:#06183f;top:850px;height:91px;line-height:91px;border-top:4px solid #0b469c}
+.wave{position:absolute;bottom:-70px;width:190px;height:100px;border-radius:50%;background:linear-gradient(90deg,#0a5cd0,#06204d)}
 </style></head><body><div id="s">
-<i class="w" style="left:-150px;top:-90px;width:330px;height:200px;transform:rotate(-35deg)"></i>
+<i class="a" style="left:0;top:164px;width:1672px;height:4px;background:#0b469c"></i>
 <div class="a" id="logo"><img src="logo.png" alt="MTI" onerror="this.parentNode.textContent='MTI'"></div>
-<i class="w" style="left:388px;top:36px;width:3px;height:112px"></i>
+<i class="w" style="left:288px;top:30px;width:3px;height:112px"></i>
 <h1>IOT BASED NOTICE BOARD</h1><div class="a sub">MTI THRISSUR</div>
-<div class="a" id="status" style="left:1390px;top:32px;width:252px;height:68px;border:2px solid #c9d8f3;border-radius:36px;background:#fff;text-align:center;font:700 32px/64px Arial"></div>
+<div class="a" id="status" style="left:1417px;top:30px;width:232px;height:68px;border:2px solid #c9d8f3;border-radius:36px;background:#fff;text-align:center;font:700 32px/64px Arial"></div>
 <div class="a" id="clock" style="right:32px;top:116px;font:700 22px Arial"></div>
-<div class="a box" style="left:23px;top:185px;width:1050px;height:625px"></div>
-<div class="a bar" style="left:23px;top:185px;width:1050px"><span>📢</span>Featured Posters</div>
+<div class="a box" style="left:27px;top:195px;width:1000px;height:620px"></div>
+<div class="a bar" style="left:27px;top:195px;width:1000px"><span>📢</span>Featured Posters</div>
 <div class="a" id="dots"></div>
 <div class="a" id="poster">No poster yet</div>
-<button class="a arrow" id="prev" style="left:45px">‹</button><button class="a arrow" id="next" style="left:977px">›</button>
-<div class="a bar" style="left:1096px;top:185px;width:555px"><span>🔔</span>Latest Notices</div>
+<button class="a arrow" id="prev" style="left:40px">‹</button><button class="a arrow" id="next" style="left:950px">›</button>
+<div class="a bar" style="left:1057px;top:195px;width:593px"><span>🔔</span>Latest Notices</div>
 <div class="a" id="list"></div>
-<footer><span id="net" style="left:44px"></span><span style="left:420px">|</span><span style="left:515px;letter-spacing:5px">SMART &nbsp;•&nbsp; CONNECTED &nbsp;•&nbsp; INFORMATIVE</span><span style="left:1250px">|</span><span style="right:38px">MTI THRISSUR</span></footer>
+<footer><i class="wave" style="left:-60px"></i><i class="wave" style="right:-70px"></i><span id="net" style="left:76px"></span><span style="left:420px">|</span><span style="left:515px;letter-spacing:5px">SMART &nbsp;•&nbsp; CONNECTED &nbsp;•&nbsp; INFORMATIVE</span><span style="left:1250px">|</span><span style="right:140px">MTI THRISSUR</span></footer>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -69,8 +85,10 @@ function render(){
   const c=el('div','card'),ic=el('div','ic',icon),txt=el('div','txt'),date=el('div','date','📅');
   ic.style.background=color;
   txt.append(el('h2','',n.title||'Notice'),el('p','',n.text));
-  date.append(el('div','',d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})),el('small','',d.getFullYear()));
+  date.append(el('small','',d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})));
   c.append(ic,txt,date);return c}));
+ // shrink the text of long notices until it fits the card
+ document.querySelectorAll('.txt').forEach(t=>{for(let f=23;f>11&&t.offsetHeight>146;)t.style.fontSize=--f+'px'});
  if(!live.length)$('list').append(el('p','','No notices right now'));
 }
 $('prev').onclick=()=>{p--;sec=0;render()};
