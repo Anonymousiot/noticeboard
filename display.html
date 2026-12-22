@@ -1,58 +1,82 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IoT Notice Board</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#eaf2fc;overflow:hidden;font-family:Roboto,Arial,sans-serif}
-#s{position:absolute;width:1672px;height:941px;background:#eaf2fc;transform-origin:0 0;color:#0b2150}
-.a{position:absolute}
-header,footer{position:absolute;left:0;width:1672px;background:linear-gradient(115deg,#06204d 70%,#0d4ea8 70%,#06204d 85%);color:#fff}
-header{top:0;height:145px;border-bottom:4px solid #1565d8}footer{top:868px;height:73px;font-size:27px;line-height:73px}
-h1{position:absolute;left:260px;width:1000px;top:12px;text-align:center;font-size:66px;white-space:nowrap}
-.sub{left:260px;width:1000px;top:94px;text-align:center;font-size:31px;letter-spacing:9px;font-weight:700}
-.bar{background:#0b469c;color:#fff;border-radius:16px;font-weight:700;height:66px;line-height:66px;padding-left:28px}
-#poster{left:36px;top:240px;width:1009px;height:600px;background:#06204d;border-radius:22px;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;text-align:center}
-#poster img{width:100%;height:100%;object-fit:contain}
-#list{left:1080px;top:261px;width:562px;height:580px;display:flex;flex-direction:column;gap:18px}
-.card{height:181px;background:#fff;border-radius:16px;border-left:10px solid var(--c);padding:16px 28px;overflow:hidden}
-.tag{display:inline-block;background:var(--c);color:#fff;border-radius:20px;padding:5px 18px;font-weight:700;font-size:22px}
-.card h2{font-size:34px;margin:10px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card p{font-size:24px;line-height:28px;max-height:56px;overflow:hidden;color:#33456b}
-#logo{left:80px;top:18px;width:124px;height:110px;text-align:center;font:700 40px/110px Arial}
+body{background:#f5f8fe;overflow:hidden;font-family:Roboto,Arial,sans-serif}
+#s{position:absolute;width:1672px;height:941px;transform-origin:0 0;color:#061a44;overflow:hidden;background:linear-gradient(120deg,#f5f8fe 55%,#e3edfc 70%,#fff 71%,#eaf1fd)}
+.a,i.w{position:absolute}
+.w{background:linear-gradient(120deg,#06204d,#1565d8)}
+h1{position:absolute;left:420px;width:885px;top:36px;text-align:center;font-size:60px;white-space:nowrap}
+.sub{left:448px;width:828px;top:110px;display:flex;align-items:center;gap:30px;font:700 31px Arial;letter-spacing:8px;white-space:nowrap}
+.sub:before,.sub:after{content:"";flex:1;height:4px;background:#061a44}
+#logo{left:160px;top:14px;width:170px;height:138px;text-align:center;font:700 44px/138px Arial}
 #logo img{width:100%;height:100%;object-fit:contain}
+.box{border:2px solid #d3e0f5;border-radius:24px;background:#fff9}
+.bar{height:80px;background:#06183f;color:#fff;border-radius:20px 20px 0 0;font:700 36px/80px Arial;padding-left:34px}
+.bar span{margin-right:28px}
+.arrow{top:490px;width:78px;height:78px;border-radius:50%;background:#06183f;color:#fff;border:0;font-size:56px;line-height:66px;cursor:pointer}
+#poster{left:60px;top:276px;width:976px;height:526px;display:flex;justify-content:center;align-items:center;font-size:34px}
+#poster img{max-width:770px;max-height:100%;border-radius:12px}
+#dots{left:890px;top:214px;display:flex;gap:12px}
+#dots b{width:22px;height:22px;border-radius:50%;background:#c5d5f3}
+#dots b.on{background:#3cc0ff}
+#list{left:1098px;top:291px;width:551px;display:flex;flex-direction:column;gap:22px}
+.card{height:172px;background:#fff;border-radius:22px;box-shadow:0 2px 14px #0b469c30;display:flex;align-items:center;padding:0 20px;gap:24px}
+.ic{width:84px;height:84px;flex:none;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font:700 56px Georgia}
+.txt{width:276px;flex:none}
+.card h2{font-size:28px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:12px}
+.card p{font-size:23px;line-height:29px;max-height:58px;overflow:hidden}
+.date{flex:1;border-left:2px solid #b9c8e6;text-align:center;font:700 25px/32px Arial;padding:6px 0}
+.date small{display:block;font-size:19px}
+footer{position:absolute;left:0;top:840px;width:1672px;height:101px;background:#06183f;color:#fff;font:700 29px/101px Arial}
+footer span{position:absolute;white-space:nowrap}
 </style></head><body><div id="s">
-<header><div class="a" id="logo"><img src="logo.png" alt="MTI" onerror="this.parentNode.textContent='MTI'"></div>
+<i class="w" style="left:-150px;top:-90px;width:330px;height:200px;transform:rotate(-35deg)"></i>
+<div class="a" id="logo"><img src="logo.png" alt="MTI" onerror="this.parentNode.textContent='MTI'"></div>
+<i class="w" style="left:388px;top:36px;width:3px;height:112px"></i>
 <h1>IOT BASED NOTICE BOARD</h1><div class="a sub">MTI THRISSUR</div>
-<div class="a" id="status" style="right:36px;top:30px;border:2px solid;border-radius:30px;padding:12px 22px;font-weight:700;font-size:25px"></div>
-<div class="a" id="clock" style="right:48px;top:103px;font-size:23px;font-weight:700"></div></header>
-<div class="a bar" style="left:33px;top:172px;width:420px;font-size:30px">📢 FEATURED POSTER</div>
+<div class="a" id="status" style="left:1390px;top:32px;width:252px;height:68px;border:2px solid #c9d8f3;border-radius:36px;background:#fff;text-align:center;font:700 32px/64px Arial"></div>
+<div class="a" id="clock" style="right:32px;top:116px;font:700 22px Arial"></div>
+<div class="a box" style="left:23px;top:185px;width:1050px;height:625px"></div>
+<div class="a bar" style="left:23px;top:185px;width:1050px"><span>📢</span>Featured Posters</div>
+<div class="a" id="dots"></div>
 <div class="a" id="poster">No poster yet</div>
-<div class="a bar" style="left:1080px;top:175px;width:562px;font-size:36px">🔔 LATEST NOTICES</div>
+<button class="a arrow" id="prev" style="left:45px">‹</button><button class="a arrow" id="next" style="left:977px">›</button>
+<div class="a bar" style="left:1096px;top:185px;width:555px"><span>🔔</span>Latest Notices</div>
 <div class="a" id="list"></div>
-<footer><span class="a" id="net" style="left:36px"></span><span class="a" style="left:553px;letter-spacing:3px">SMART • CONNECTED • INFORMATIVE</span><span class="a" style="right:36px">MTI THRISSUR</span></footer>
+<footer><span id="net" style="left:44px"></span><span style="left:420px">|</span><span style="left:515px;letter-spacing:5px">SMART &nbsp;•&nbsp; CONNECTED &nbsp;•&nbsp; INFORMATIVE</span><span style="left:1250px">|</span><span style="right:38px">MTI THRISSUR</span></footer>
 </div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
-const firebaseConfig={apiKey:"AIzaSyCbkAkx7fjt83KadHodIHSVpyS47uHBrBo",authDomain:"iot-notice-board-dc1e8.firebaseapp.com",databaseURL:"https://iot-notice-board-dc1e8-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"iot-notice-board-dc1e8",appId:"1:1069958476089:web:309bc9ccffa13f371838e8"};
-firebase.initializeApp(firebaseConfig);
+firebase.initializeApp({apiKey:"AIzaSyCbkAkx7fjt83KadHodIHSVpyS47uHBrBo",authDomain:"iot-notice-board-dc1e8.firebaseapp.com",databaseURL:"https://iot-notice-board-dc1e8-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"iot-notice-board-dc1e8",appId:"1:1069958476089:web:309bc9ccffa13f371838e8"});
 const $=id=>document.getElementById(id),db=firebase.database();
-const colors={URGENT:'#d90d1f',GENERAL:'#1565d8',EVENT:'#139a4a'};
-let all=[],tick=0,shown='';
+const kinds={URGENT:['#d90426','!'],GENERAL:['#0a78ee','i'],EVENT:['#079455','📅']};
+let all=[],p=0,sec=0,page=0,shown=null,count=0;
 function fit(){const k=Math.min(innerWidth/1672,innerHeight/941);$('s').style.transform=`translate(${(innerWidth-1672*k)/2}px,${(innerHeight-941*k)/2}px) scale(${k})`}
 onresize=fit;fit();
-function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;e.textContent=text||'';return e}
+// Firebase keys contain the time the notice was posted
+function posted(key){const c='-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ_abcdefghijklmnopqrstuvwxyz';let t=0;for(let i=0;i<8;i++)t=t*64+c.indexOf(key[i]);return new Date(t)}
 function render(){
- const live=all.filter(n=>!n.expiresAt||n.expiresAt>Date.now());
- const pics=live.filter(n=>n.image);
- const pic=pics.length?pics[Math.floor(tick/10)%pics.length].image:'';
- if(pic!==shown){shown=pic;if(pic){const i=new Image();i.src=pic;$('poster').replaceChildren(i)}else $('poster').textContent='No poster yet'}
- const pages=Math.max(1,Math.ceil(live.length/3)),start=(Math.floor(tick/10)%pages)*3;
+ const live=all.filter(n=>!n.expiresAt||n.expiresAt>Date.now()),pics=live.filter(n=>n.image);
+ count=pics.length;p=count?((p%count)+count)%count:0;
+ const src=count?pics[p].image:'';
+ if(src!==shown){shown=src;if(src){const i=new Image();i.src=src;$('poster').replaceChildren(i)}else $('poster').textContent='No poster yet'}
+ $('dots').replaceChildren(...pics.slice(0,6).map((_,i)=>el('b',i===p%6?'on':'')));
+ const start=(page%Math.max(1,Math.ceil(live.length/3)))*3;
  $('list').replaceChildren(...live.slice(start,start+3).map(n=>{
-  const c=el('div','','card'),cat=colors[n.category]?n.category:'GENERAL';
-  c.style.setProperty('--c',colors[cat]);
-  c.append(el('span',cat,'tag'),el('h2',n.title||'Notice'),el('p',n.text||''));return c}));
- if(!live.length)$('list').append(el('p','No notices right now'));
+  const [color,icon]=kinds[n.category]||kinds.GENERAL,d=posted(n.key);
+  const c=el('div','card'),ic=el('div','ic',icon),txt=el('div','txt'),date=el('div','date','📅');
+  ic.style.background=color;
+  txt.append(el('h2','',n.title||'Notice'),el('p','',n.text));
+  date.append(el('div','',d.getDate()+' '+d.toLocaleString('en-GB',{month:'short'})),el('small','',d.getFullYear()));
+  c.append(ic,txt,date);return c}));
+ if(!live.length)$('list').append(el('p','','No notices right now'));
 }
-db.ref('notices').on('value',s=>{all=[];s.forEach(c=>{all.unshift(c.val())});render()});
-db.ref('.info/connected').on('value',s=>{const on=s.val();$('status').textContent=on?'● SYSTEM ONLINE':'● OFFLINE';$('status').style.color=on?'#2cf06a':'#ff8080';$('net').textContent=on?'📶 Connected':'📶 Reconnecting…'});
-setInterval(()=>{const d=new Date();$('clock').textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()+' | '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});tick++;render()},1000);
+$('prev').onclick=()=>{p--;sec=0;render()};
+$('next').onclick=()=>{p++;sec=0;render()};
+db.ref('notices').on('value',s=>{all=[];s.forEach(c=>{all.unshift({...c.val(),key:c.key})});render()});
+db.ref('.info/connected').on('value',s=>{const on=s.val();$('status').textContent=on?'🛜 Online':'Offline';$('status').style.color=on?'#078a45':'#c4001d';$('net').textContent=on?'🛜 Wi-Fi Connected':'Reconnecting…'});
+function clock(){const d=new Date();$('clock').textContent='🕘 '+d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase()+' | '+d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})}
+setInterval(()=>{clock();sec++;if(sec%8===0)p++;if(sec%10===0)page++;render()},1000);clock();
 </script></body></html>
